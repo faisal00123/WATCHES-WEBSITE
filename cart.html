@@ -1,0 +1,525 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart | ChronoLux</title>
+
+<!-- Bootstrap --
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Tailwind --
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Font --
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body{ font-family: 'Poppins', sans-serif; }
+  input[type=number]{ width:60px; text-align:center; }
+</style>
+</head>
+<body class="bg-gray-100">
+
+<!-- NAVBAR --
+ <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-warning" href="index.html">ChronoLux</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="menu" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top">
+<div class="container">
+  <a class="navbar-brand fw-bold text-warning" href="#" onclick="navigate('home')">ChronoLux</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+  <div id="menu" class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="#" onclick="navigate('home')">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="navigate('shop')">Shop </a></li>
+      <li class="nav-item"><a class="nav-link active" href="#" onclick="navigate('cart')">Cart (<span id="cartCount">0</span>)</a></li>
+    </ul>
+  </div>
+</div>
+</nav>
+
+<!-- CART --
+<section class="py-5">
+<div class="container">
+<h2 class="fw-bold mb-4">Shopping Cart</h2>
+<div id="cartItems" class="bg-white rounded shadow p-4"></div>
+<div class="d-flex justify-content-between align-items-center mt-4">
+  <h4>Total: $<span id="total">0</span></h4>
+  <button class="btn btn-success btn-lg" onclick="checkout()">Proceed to Checkout</button>
+</div>
+</div>
+</section>
+
+<footer class="bg-black text-white text-center py-3">© 2025 ChronoLux Watches</footer>
+
+<script>
+  // SPA navigation
+  function navigate(page){
+    alert('Navigate to ' + page);
+  }
+
+  // Cart from sessionStorage
+  let cart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+  const cartDiv = document.getElementById('cartItems');
+  const cartCount = document.getElementById('cartCount');
+  cartCount.innerText = cart.length;
+
+  function renderCart(){
+    cartDiv.innerHTML = '';
+    if(cart.length === 0){
+      cartDiv.innerHTML = '<p>Your cart is empty</p>';
+      document.getElementById('total').innerText = 0;
+      cartCount.innerText = 0;
+      return;
+    }
+    let total = 0;
+    cart.forEach((item,index)=>{
+      total += item.price * (item.qty || 1);
+      cartDiv.innerHTML += `
+        <div class="d-flex justify-content-between border-bottom py-2 align-items-center">
+          <span>${item.name}</span>
+          <div class="d-flex align-items-center gap-2">
+            <input type="number" value="${item.qty || 1}" min="1" onchange="updateQty(${index},this.value)">
+            <span class="fw-bold">$${item.price}</span>
+            <button class="btn btn-sm btn-danger" onclick="removeItem(${index})">Remove</button>
+          </div>
+        </div>
+      `;
+    });
+    document.getElementById('total').innerText = total;
+    cartCount.innerText = cart.length;
+  }
+
+  function updateQty(i, value){
+    cart[i].qty = Number(value);
+    sessionStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function removeItem(i){
+    cart.splice(i,1);
+    sessionStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function checkout(){
+    if(cart.length === 0){
+      alert('Cart is empty!');
+      return;
+    }
+    alert('Proceeding to checkout...');
+    navigate('checkout');
+  }
+
+  renderCart();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart | ChronoLux</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{font-family:'Poppins',sans-serif;}
+.qty-btn{
+  width:32px;
+  height:32px;
+  line-height:18px;
+}
+</style>
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+ 
+<!-- NAVBAR START -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+  <div class="container">
+    
+    <a class="navbar-brand fw-bold text-warning" href="index.html">
+      ChronoLux
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <!-- <a class="nav-link" href="shop.html">Shop</a> -->
+        </li>
+
+        <li class="nav-item">
+          <a href="checkout.html">checkout</a>
+          <!-- <a class="nav-link" href="cart.html">
+            Cart (<span id="cartCount">0</span>)
+          </a>
+        </li> -->
+
+        <li class="nav-item">
+          <a class="nav-link" href="login.html">Login</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- NAVBAR END -->
+<!-- <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-warning" href="index.html">ChronoLux</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="menu" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item">
+          <a class="nav-link active" href="cart.html">
+            Cart (<span id="cartCount">0</span>)
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav> -->
+
+<!-- CART -->
+<section class="py-5">
+<div class="container">
+<h2 class="fw-bold mb-4">Shopping Cart</h2>
+
+<div id="cartItems" class="bg-white rounded shadow p-4"></div>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+  <h4>Total: $<span id="total">0</span></h4>
+  <button class="btn btn-success btn-lg" onclick="checkout()">Proceed to Checkout</button>
+</div>
+</div>
+</section>
+
+<footer class="bg-black text-white text-center py-3">
+© 2025 ChronoLux Watches
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let buyNow = JSON.parse(localStorage.getItem("buyNow"));
+
+const cartDiv = document.getElementById("cartItems");
+const cartCount = document.getElementById("cartCount");
+
+/* HANDLE BUY NOW */
+if(buyNow){
+  cart = [{...buyNow, qty:1}];
+  localStorage.removeItem("buyNow");
+}
+
+/* RENDER CART */
+function renderCart(){
+  cartDiv.innerHTML = "";
+
+  if(cart.length === 0){
+    cartDiv.innerHTML = "<p>Your cart is empty</p>";
+    document.getElementById("total").innerText = 0;
+    cartCount.innerText = 0;
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach((item,index)=>{
+    item.qty = item.qty || 1;
+    total += item.price * item.qty;
+
+    cartDiv.innerHTML += `
+    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+      <strong>${item.name}</strong>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-dark qty-btn"
+          onclick="changeQty(${index},-1)">−</button>
+
+        <span class="fw-bold">${item.qty}</span>
+
+        <button class="btn btn-outline-dark qty-btn"
+          onclick="changeQty(${index},1)">+</button>
+
+        <span class="fw-bold">$${item.price}</span>
+
+        <button class="btn btn-sm btn-danger"
+          onclick="removeItem(${index})">Remove</button>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById("total").innerText = total;
+  cartCount.innerText = cart.length;
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+/* CHANGE QTY */
+function changeQty(i,delta){
+  cart[i].qty += delta;
+  if(cart[i].qty < 1){
+    cart.splice(i,1);
+  }
+  renderCart();
+}
+
+/* REMOVE ITEM */
+function removeItem(i){
+  cart.splice(i,1);
+  renderCart();
+}
+
+/* CHECKOUT → PAYMENT */
+function checkout(){
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+  window.location.href = "payment.html";
+}
+
+renderCart();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } 
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc } 
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyAb4HiqyQoJqpVLSXxuDO47pqNTwXTqMDE",
+  authDomain: "chronolux--luxury-watches.firebaseapp.com",
+  projectId: "chronolux--luxury-watches",
+  storageBucket: "chronolux--luxury-watches.appspot.com",
+  messagingSenderId: "578574051158",
+  appId: "1:578574051158:web:fa1c0edb6a61abd36058f7"
+};
+
+/* INITIALIZE */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* DOM */
+const loginBox = document.getElementById("loginBox");
+const adminPanel = document.getElementById("adminPanel");
+const productList = document.getElementById("productList");
+const orderList = document.getElementById("orderList");
+
+let editId = null;
+
+/* AUTH */
+onAuthStateChanged(auth, user => {
+  if (user) {
+    loginBox.classList.add("d-none");
+    adminPanel.classList.remove("d-none");
+    loadProducts();
+    loadOrders();
+  } else {
+    loginBox.classList.remove("d-none");
+    adminPanel.classList.add("d-none");
+  }
+});
+
+window.login = () => {
+  signInWithEmailAndPassword(auth, email.value, password.value)
+    .catch(err => alert(err.message));
+};
+
+window.logout = () => signOut(auth);
+
+/* PRODUCTS */
+async function loadProducts() {
+  productList.innerHTML = "";
+  const snap = await getDocs(collection(db, "products"));
+  snap.forEach(d => {
+    const p = d.data();
+    productList.innerHTML += `
+      <div class="d-flex justify-content-between border-bottom py-2">
+        ${p.name} - $${p.price}
+        <div>
+          <button class="btn btn-sm btn-warning"
+            onclick="editProduct('${d.id}','${p.name}',${p.price},'${p.img}')">Edit</button>
+          <button class="btn btn-sm btn-danger"
+            onclick="deleteProduct('${d.id}')">Delete</button>
+        </div>
+      </div>`;
+  });
+}
+
+window.addProduct = async () => {
+  await addDoc(collection(db, "products"), {
+    name: pName.value,
+    price: +pPrice.value,
+    img: pImg.value
+  });
+  pName.value = pPrice.value = pImg.value = "";
+  loadProducts();
+};
+
+window.deleteProduct = async id => {
+  await deleteDoc(doc(db, "products", id));
+  loadProducts();
+};
+
+window.editProduct = (id, n, p, i) => {
+  editId = id;
+  editName.value = n;
+  editPrice.value = p;
+  editImg.value = i;
+  new bootstrap.Modal(editModal).show();
+};
+
+window.saveEdit = async () => {
+  await updateDoc(doc(db, "products", editId), {
+    name: editName.value,
+    price: +editPrice.value,
+    img: editImg.value
+  });
+  bootstrap.Modal.getInstance(editModal).hide();
+  loadProducts();
+};
+
+/* ORDERS */
+async function loadOrders() {
+  orderList.innerHTML = "";
+  const snap = await getDocs(collection(db, "orders"));
+  snap.forEach(d => {
+    const o = d.data();
+    orderList.innerHTML += `
+      <div class="border-bottom pb-3 mb-3">
+        <strong>Order #${d.id}</strong><br>
+        ${o.customer.name} - $${o.total}<br>
+        <select onchange="updateStatus('${d.id}',this.value)" class="form-select mt-2">
+          <option ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+          <option ${o.status === "Shipped" ? "selected" : ""}>Shipped</option>
+        </select>
+      </div>`;
+  });
+}
+
+window.updateStatus = async (id, status) => {
+  await updateDoc(doc(db, "orders", id), { status });
+};
+</script>

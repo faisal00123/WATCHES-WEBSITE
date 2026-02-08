@@ -1,0 +1,385 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | ChronoLux</title>
+
+<!-- Bootstrap --
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts --
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{font-family:'Poppins',sans-serif;}
+input{margin-bottom:10px;}
+</style>
+</head>
+
+<body class="bg-light">
+<!-- NAVBAR START --
+<nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+  <div class="container">
+    
+    <a class="navbar-brand fw-bold text-warning" href="index.html">
+      ChronoLux
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="shop.html">Shop</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="checkout.html">checkout
+            <!-- Cart (<span id="cartCount">0</span>) -->
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <!-- <a class="nav-link" href="login.html">Login</a> --
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- NAVBAR END --
+
+<!-- CHECKOUT --
+<section class="py-5">
+<div class="container">
+<h2 class="fw-bold mb-4">Checkout</h2>
+
+<div class="row g-4">
+
+<!-- SHIPPING INFO --
+<div class="col-md-6">
+<div class="bg-white p-4 rounded shadow">
+<h5 class="fw-bold mb-3">Shipping Information</h5>
+
+<form id="checkoutForm">
+  <input type="text" class="form-control" placeholder="Full Name" required>
+  <input type="email" class="form-control" placeholder="Email" required>
+  <input type="text" class="form-control" placeholder="Address" required>
+  <input type="text" class="form-control" placeholder="City" required>
+  <input type="text" class="form-control" placeholder="ZIP / Postal Code" required>
+  <input type="text" class="form-control" placeholder="Country" required>
+</form>
+
+</div>
+</div>
+
+<!-- ORDER SUMMARY --
+<div class="col-md-6">
+<div class="bg-white p-4 rounded shadow">
+<h5 class="fw-bold mb-3">Order Summary</h5>
+
+<div id="orderItems"></div>
+
+<h5 class="mt-3">
+Total: $<span id="total">0</span>
+</h5>
+
+<!-- <button class="btn btn-dark btn-lg mt-3 w-100" onclick="pay('Stripe')"> --
+Pay with JazzCash
+</button>
+
+<button class="btn btn-warning btn-lg mt-2 w-100" onclick="pay('Bank account')">
+Pay with EasyPaisa
+</button>
+
+<button class="btn btn-warning btn-lg mt-2 w-100" onclick="pay('cash')">
+cash
+</button>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+<!-- FOOTER --
+<footer class="bg-black text-white py-4">
+  <div class="container text-center">
+    <h5 class="fw-bold text-warning">ChronoLux</h5>
+    <p class="mb-1">Luxury Watches Crafted to Perfection</p>
+    <small>© 2025 ChronoLux. All Rights Reserved.</small>
+  </div>
+</footer>
+<!-- <footer class="bg-black text-white text-center py-3">
+© 2025 ChronoLux Watches
+</footer> --
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let buyNow = JSON.parse(localStorage.getItem("buyNow"));
+
+const orderDiv = document.getElementById("orderItems");
+const cartCount = document.getElementById("cartCount");
+
+/* HANDLE BUY NOW */
+if(buyNow){
+  cart = [{...buyNow, qty:1}];
+  localStorage.removeItem("buyNow");
+}
+
+cartCount.innerText = cart.length;
+
+/* RENDER ORDER SUMMARY */
+function renderOrder(){
+  orderDiv.innerHTML = "";
+  let total = 0;
+
+  if(cart.length === 0){
+    orderDiv.innerHTML = "<p>Your cart is empty</p>";
+    document.getElementById("total").innerText = 0;
+    return;
+  }
+
+  cart.forEach(item=>{
+    item.qty = item.qty || 1;
+    total += item.price * item.qty;
+
+    orderDiv.innerHTML += `
+    <div class="d-flex justify-content-between py-2 border-bottom">
+      <span>${item.name} × ${item.qty}</span>
+      <strong>$${item.price * item.qty}</strong>
+    </div>`;
+  });
+
+  document.getElementById("total").innerText = total;
+}
+
+renderOrder();
+
+/* PAYMENT (DEMO) */
+function pay(method){
+  if(cart.length === 0){
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const form = document.getElementById("checkoutForm");
+  if(!form.checkValidity()){
+    alert("Please fill all shipping details!");
+    return;
+  }
+
+  alert(`Payment via ${method} successful 🎉`);
+
+  localStorage.removeItem("cart");
+  cartCount.innerText = 0;
+
+  window.location.href = "index.html";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | ChronoLux</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body { font-family: 'Poppins', sans-serif; }
+input { margin-bottom: 10px; }
+</style>
+</head>
+
+<body class="bg-light">
+<!-- NAVBAR START -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-warning" href="index.html">ChronoLux</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link active" href="checkout.html">Checkout</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- NAVBAR END -->
+
+<!-- CHECKOUT -->
+<section class="py-5" style="margin-top:80px;">
+<div class="container">
+<h2 class="fw-bold mb-4">Checkout</h2>
+
+<div class="row g-4">
+
+<!-- SHIPPING INFO -->
+<div class="col-md-6">
+  <div class="bg-white p-4 rounded shadow">
+    <h5 class="fw-bold mb-3">Shipping Information</h5>
+    <form id="checkoutForm">
+      <input type="text" class="form-control" placeholder="Full Name" required>
+      <input type="email" class="form-control" placeholder="Email" required>
+      <input type="text" class="form-control" placeholder="Address" required>
+      <input type="text" class="form-control" placeholder="City" required>
+      <input type="text" class="form-control" placeholder="ZIP / Postal Code" required>
+      <input type="text" class="form-control" placeholder="Country" required>
+    </form>
+  </div>
+</div>
+
+<!-- ORDER SUMMARY -->
+<div class="col-md-6">
+  <div class="bg-white p-4 rounded shadow">
+    <h5 class="fw-bold mb-3">Order Summary</h5>
+    <div id="orderItems"></div>
+    <h5 class="mt-3">Total: $<span id="total">0</span></h5>
+
+    <button class="btn btn-dark btn-lg mt-3 w-100" onclick="pay('Credit / Debit Card')">Pay with Credit / Debit Card</button>
+    <!-- <button class="btn btn-warning btn-lg mt-2 w-100" onclick="pay('EasyPaisa')">Pay with EasyPaisa</button> -->
+    <button class="btn btn-warning btn-lg mt-2 w-100" onclick="pay('Cash')">Pay with Cash</button>
+  </div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black text-white py-4 mt-5">
+  <div class="container text-center">
+    <h5 class="fw-bold text-warning">ChronoLux</h5>
+    <p class="mb-1">Luxury Watches Crafted to Perfection</p>
+    <small>© 2025 ChronoLux. All Rights Reserved.</small>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let buyNow = JSON.parse(localStorage.getItem("buyNow"));
+
+const orderDiv = document.getElementById("orderItems");
+
+// Handle "Buy Now"
+if(buyNow){
+  cart = [{...buyNow, qty:1}];
+  localStorage.removeItem("buyNow");
+}
+
+// Render Order Summary
+function renderOrder(){
+  orderDiv.innerHTML = "";
+  let total = 0;
+
+  if(cart.length === 0){
+    orderDiv.innerHTML = "<p>Your cart is empty</p>";
+    document.getElementById("total").innerText = 0;
+    return;
+  }
+
+  cart.forEach(item => {
+    item.qty = item.qty || 1;
+    total += item.price * item.qty;
+
+    orderDiv.innerHTML += `
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <span>${item.name} × ${item.qty}</span>
+        <strong>$${(item.price * item.qty).toFixed(2)}</strong>
+      </div>`;
+  });
+
+  document.getElementById("total").innerText = total.toFixed(2);
+}
+
+renderOrder();
+
+// Payment Function
+function pay(method){
+  if(cart.length === 0){
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const form = document.getElementById("checkoutForm");
+  if(!form.checkValidity()){
+    alert("Please fill all shipping details!");
+    return;
+  }
+
+  alert(`Payment via ${method} successful 🎉`);
+
+  // Clear cart
+  localStorage.removeItem("cart");
+  cart = [];
+  renderOrder();
+
+  // Redirect to home
+  window.location.href = "index.html";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
